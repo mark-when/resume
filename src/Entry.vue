@@ -43,6 +43,9 @@ const supplemental = computed(() => props.entry.supplemental);
 const image = computed(
   () => supplemental.value.find((s) => s.type === "image") as Image | undefined
 );
+const firstText = computed(
+  () => supplemental.value.find((s) => s.type === "text") as Block | undefined
+);
 const location = computed(
   () => props.entry.properties.locations?.[0] ?? props.entry.properties.location
 );
@@ -79,8 +82,8 @@ const items = computed(() =>
         <div class="flex flex-row gap-1">
           <h2
             class="text-sm dark:text-slate-300"
-            v-if="supplemental[0]"
-            v-html="toInnerHtml((supplemental[0] as Block).raw)"
+            v-if="firstText"
+            v-html="toInnerHtml(firstText.raw)"
           ></h2>
           <h2
             class="text-sm text-slate-500 dark:text-slate-400"

@@ -1,14 +1,15 @@
 {
   "name": "@markwhen/resume",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check build-only",
     "preview": "vite preview --port=5176",
     "build-only": "vite build && cp _headers dist/_headers",
-    "type-check": "vue-tsc --noEmit"
+    "type-check": "vue-tsc --noEmit",
+    "prepack": "npm run build"
   },
-  "dependencies": {
+  "devDependencies": {
     "@markwhen/parser": "^1.2.0",
     "@markwhen/view-client": "^1.6.2",
     "@vueuse/core": "^11.2.0",
@@ -16,9 +17,7 @@
     "immer": "^10.1.1",
     "luxon": "^3.3.0",
     "pinia": "^2.2.6",
-    "vue": "^3.5.13"
-  },
-  "devDependencies": {
+    "vue": "^3.5.13",
     "@types/luxon": "^3.4.2",
     "@types/node": "^18.11.12",
     "@vitejs/plugin-vue": "^5.2.0",
@@ -33,6 +32,15 @@
     "vue-tsc": "^2.1.10"
   },
   "files": [
-    "dist/index.html"
-  ]
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./index.html": "./dist/index.html",
+    "./package.json": "./package.json",
+    "./mw.json": "./dist/mw.json",
+    "./dist/*": "./dist/*"
+  }
 }

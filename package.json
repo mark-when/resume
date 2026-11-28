@@ -1,6 +1,10 @@
 {
   "name": "@markwhen/resume",
   "version": "1.1.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mark-when/resume.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check build-only",
